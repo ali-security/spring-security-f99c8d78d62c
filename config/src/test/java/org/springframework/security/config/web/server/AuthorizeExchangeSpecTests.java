@@ -137,6 +137,27 @@ public class AuthorizeExchangeSpecTests {
 		assertThatIllegalStateException().isThrownBy(this.http::build);
 	}
 
+	@Test
+	public void pathMatchersWhenPatternHasNoLeadingSlashThenStillMatches() {
+		this.http.csrf().disable().authorizeExchange().pathMatchers("admin/**").denyAll()
+				.pathMatchers(HttpMethod.POST, "user/**").denyAll().anyExchange().permitAll();
+		WebTestClient client = buildClient();
+		// @formatter:off
+		client.get()
+				.uri("/admin/test")
+				.exchange()
+				.expectStatus().isUnauthorized();
+		client.post()
+				.uri("/user/test")
+				.exchange()
+				.expectStatus().isUnauthorized();
+		client.get()
+				.uri("/user/test")
+				.exchange()
+				.expectStatus().isOk();
+		// @formatter:on
+	}
+
 	private WebTestClient buildClient() {
 		return WebTestClientBuilder.bindToWebFilters(this.http.build()).build();
 	}
