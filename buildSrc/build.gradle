@@ -11,7 +11,9 @@ sourceCompatibility = 1.8
 repositories {
 	gradlePluginPortal()
 	mavenCentral()
-	maven { url 'https://repo.spring.io/plugins-release/' }
+	// repo.spring.io/plugins-release now answers 401 to anonymous requests; this mirror serves the
+	// non-Central buildSrc deps (reactor-core 3.5.0-M1, gretty 3.0.1).
+	maven { url 'https://repo.huaweicloud.com/repository/maven/' }
 }
 
 sourceSets {

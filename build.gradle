@@ -15,6 +15,16 @@ apply plugin: 'io.spring.nohttp'
 apply plugin: 'locks'
 apply plugin: 's101'
 apply plugin: 'io.spring.convention.root'
+
+// repo.spring.io answers 401 to anonymous requests, and Gradle does not fall through on a 401;
+// point the convention plugin's repo.spring.io repositories at a public mirror instead.
+allprojects {
+	repositories.all { repo ->
+		if (repo instanceof MavenArtifactRepository && repo.url.toString().startsWith('https://repo.spring.io/')) {
+			repo.url = 'https://repo.huaweicloud.com/repository/maven/'
+		}
+	}
+}
 apply plugin: 'io.spring.convention.include-check-remote'
 apply plugin: 'org.jetbrains.kotlin.jvm'
 apply plugin: 'org.springframework.security.update-dependencies'
